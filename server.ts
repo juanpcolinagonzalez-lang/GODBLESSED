@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import Database from "better-sqlite3";
 import multer from "multer";
 import fs from "fs";
+import cors from "cors";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,23 +89,23 @@ db.exec(`
 // Seed default settings if not exists
 const seedSettings = [
   ['whatsapp', 'https://wa.me/5492901479940?text=Hola!%20Solicito%20información%20sobre%20el%20servicio%20técnico'],
-  ['instagram', 'https://tr.ee/NNATu6tBRw'],
-  ['tiktok', 'https://tr.ee/6KleBDVQxw'],
-  ['booking_url', 'https://tr.ee/zkKumYTbhv'],
-  ['hero_video', 'https://assets.mixkit.co/videos/preview/mixkit-man-getting-his-beard-trimmed-at-a-barber-shop-42245-large.mp4'],
-  ['hero_title', 'ISGOOD | BLESSED GOOD STUDIO'],
+  ['instagram', 'https://www.instagram.com/ismael.lera?igsh=MTBuYWNjbHl5YzZoeg%3D%3D'],
+  ['tiktok', 'https://www.tiktok.com/@isgodlera'],
+  ['booking_url', 'https://www.tuturno.io/blessedgodestudio?professionalId=67bfa99f214db19d35deec7e'],
+  ['hero_video', 'https://cdn.pixabay.com/video/2020/07/30/45679-446371885_large.mp4'],
+  ['hero_title', 'ISGOD | BLESSED GOD STUDIO'],
   ['hero_subtitle', 'Experiencia de Grooming & Estilo Curada por Aldo Ismael Lera'],
-  ['vision_image', 'https://images.unsplash.com/photo-1593702295094-ada74bc4a149?auto=format&fit=crop&q=80&w=1000'],
-  ['social_post_1', 'https://images.unsplash.com/photo-1593702295094-ada74bc4a149?auto=format&fit=crop&q=80&w=600'],
-  ['social_post_2', 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600'],
-  ['social_post_3', 'https://images.unsplash.com/photo-1621605815841-28d944683b83?auto=format&fit=crop&q=80&w=600'],
-  ['social_post_4', 'https://images.unsplash.com/photo-1599351431247-f10b218163e3?auto=format&fit=crop&q=80&w=600'],
-  ['social_post_5', 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=600'],
-  ['social_post_6', 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600'],
+  ['vision_image', 'https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+  ['social_post_1', 'https://images.pexels.com/photos/1453005/pexels-photo-1453005.jpeg?auto=compress&cs=tinysrgb&w=600'],
+  ['social_post_2', 'https://images.pexels.com/photos/1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=600'],
+  ['social_post_3', 'https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg?auto=compress&cs=tinysrgb&w=600'],
+  ['social_post_4', 'https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600'],
+  ['social_post_5', 'https://images.pexels.com/photos/897262/pexels-photo-897262.jpeg?auto=compress&cs=tinysrgb&w=600'],
+  ['social_post_6', 'https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg?auto=compress&cs=tinysrgb&w=600'],
   ['social_tagline', 'Creatividad sin límites. Perfeccionamos cada detalle para superar tus expectativas.'],
-  ['studio_video', 'https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-modern-barber-shop-42246-large.mp4'],
-  ['address', 'Gdor. Ernesto Manuel Campos 774, V9410 Ushuaia, Tierra del Fuego'],
-  ['google_maps_embed', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2301.942730105151!2d-68.3075677!3d-54.8055622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xbc4c230058b764d7%3A0x6522c7104868297b!2sBlessed%20Good%20Studio!5e0!3m2!1ses-419!2sar!4v1710000000000!5m2!1ses-419!2sar']
+  ['studio_video', 'https://cdn.pixabay.com/video/2020/07/30/45680-446371891_large.mp4'],
+  ['address', 'Hipólito Yrigoyen 1855, V9410 Ushuaia, Tierra del Fuego'],
+  ['google_maps_embed', 'https://maps.app.goo.gl/84eHMC9PvHTofVa57']
 ];
 
 const updateSetting = db.prepare('UPDATE settings SET value = ? WHERE key = ?');
@@ -116,9 +117,9 @@ seedSettings.forEach(([key, value]) => {
 
 // Seed initial services
 const initialServices = [
-  ['Corte Clásico', 'Corte de precisión tradicional con acabado de toalla caliente.', '45 min', 35, 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800', 'Barbería', 1],
-  ['Perfilado de Barba', 'Esculpido experto y acondicionamiento para la barba moderna.', '30 min', 25, 'https://images.unsplash.com/photo-1621605815841-28d944683b83?auto=format&fit=crop&q=80&w=800', 'Barbería', 1],
-  ['Ritual Blessed', 'Servicio completo: Corte, Barba y Spa Facial.', '90 min', 85, 'https://images.unsplash.com/photo-1512690196252-741d2fd36ad0?auto=format&fit=crop&q=80&w=800', 'Spa', 1]
+  ['Corte Clásico', 'Corte de precisión tradicional con acabado de toalla caliente.', '45 min', 35, 'https://images.pexels.com/photos/1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=800', 'Barbería', 1],
+  ['Perfilado de Barba', 'Esculpido experto y acondicionamiento para la barba moderna.', '30 min', 25, 'https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg?auto=compress&cs=tinysrgb&w=800', 'Barbería', 1],
+  ['Ritual Blessed', 'Servicio completo: Corte, Barba y Spa Facial.', '90 min', 85, 'https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800', 'Spa', 1]
 ];
 
 const checkServices = db.prepare("SELECT count(*) as count FROM services").get() as { count: number };
@@ -129,8 +130,8 @@ if (checkServices.count === 0) {
 
 // Seed initial products
 const initialProducts = [
-  ['Aceite de Barba Premium', 'Mezcla orgánica para acondicionamiento profundo y brillo.', 28, 'https://images.unsplash.com/photo-1626285493925-896f6984c681?auto=format&fit=crop&q=80&w=600', 'Cuidado', 'https://isgood.com', 1],
-  ['Gorra Signature', 'Accesorio de streetwear urbano de edición limitada.', 45, 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&q=80&w=600', 'Indumentaria', 'https://isgood.com', 1]
+  ['Aceite de Barba Premium', 'Mezcla orgánica para acondicionamiento profundo y brillo.', 28, 'https://images.pexels.com/photos/3059398/pexels-photo-3059398.jpeg?auto=compress&cs=tinysrgb&w=600', 'Cuidado', 'https://isgod.com', 1],
+  ['Gorra Signature', 'Accesorio de streetwear urbano de edición limitada.', 45, 'https://images.pexels.com/photos/1878821/pexels-photo-1878821.jpeg?auto=compress&cs=tinysrgb&w=600', 'Indumentaria', 'https://isgod.com', 1]
 ];
 
 const checkProducts = db.prepare("SELECT count(*) as count FROM products").get() as { count: number };
@@ -154,9 +155,9 @@ if (checkReviews.count === 0) {
 
 // Seed initial gift cards
 const initialGiftCards = [
-  ['Corte Premium', 'Tarjeta de regalo para un servicio de corte de precisión.', 35, 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=800'],
-  ['Experiencia Spa', 'Ritual completo de relajación y cuidado personal.', 60, 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=800'],
-  ['Blessed Total', 'El regalo definitivo: Corte, Barba y Tratamiento Facial.', 100, 'https://images.unsplash.com/photo-1512690196252-741d2fd36ad0?auto=format&fit=crop&q=80&w=800']
+  ['Corte Premium', 'Tarjeta de regalo para un servicio de corte de precisión.', 35, 'https://images.pexels.com/photos/1453005/pexels-photo-1453005.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  ['Experiencia Spa', 'Ritual completo de relajación y cuidado personal.', 60, 'https://images.pexels.com/photos/3997381/pexels-photo-3997381.jpeg?auto=compress&cs=tinysrgb&w=800'],
+  ['Blessed Total', 'El regalo definitivo: Corte, Barba y Tratamiento Facial.', 100, 'https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800']
 ];
 
 const checkGiftCards = db.prepare("SELECT count(*) as count FROM gift_cards").get() as { count: number };
@@ -169,6 +170,7 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
+  app.use(cors());
   app.use(express.json());
   app.use("/uploads", express.static(uploadsDir));
 
@@ -191,6 +193,16 @@ async function startServer() {
     }
     const fileUrl = `/uploads/${req.file.filename}`;
     res.json({ url: fileUrl });
+  });
+
+  app.post("/api/auth", (req, res) => {
+    const { password } = req.body;
+    // Hardcoded password for now, can be moved to env variable later
+    if (password === 'admin123') {
+      res.json({ success: true, message: 'Authenticated' });
+    } else {
+      res.status(401).json({ error: 'Incorrect password' });
+    }
   });
 
   app.get("/api/settings", (req, res) => {
@@ -245,10 +257,28 @@ async function startServer() {
     res.json({ success: true });
   });
 
+  app.put("/api/services/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
+    const { name, description, duration, price, image, category, featured } = req.body;
+    db.prepare("UPDATE services SET name = ?, description = ?, duration = ?, price = ?, image = ?, category = ?, featured = ? WHERE id = ?")
+      .run(name, description, duration, parseFloat(price), image, category, featured ? 1 : 0, id);
+    res.json({ success: true });
+  });
+
   app.delete("/api/products/:id", (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
     db.prepare("DELETE FROM products WHERE id = ?").run(id);
+    res.json({ success: true });
+  });
+
+  app.put("/api/products/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
+    const { name, description, price, image, category, external_link, featured } = req.body;
+    db.prepare("UPDATE products SET name = ?, description = ?, price = ?, image = ?, category = ?, external_link = ?, featured = ? WHERE id = ?")
+      .run(name, description, parseFloat(price), image, category, external_link, featured ? 1 : 0, id);
     res.json({ success: true });
   });
 
@@ -276,6 +306,15 @@ async function startServer() {
     res.json({ success: true });
   });
 
+  app.put("/api/gift-cards/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
+    const { name, description, value, image } = req.body;
+    db.prepare("UPDATE gift_cards SET name = ?, description = ?, value = ?, image = ? WHERE id = ?")
+      .run(name, description, parseFloat(value), image, id);
+    res.json({ success: true });
+  });
+
   app.post("/api/reviews", (req, res) => {
     const { name, rating, comment, date, image } = req.body;
     const result = db.prepare("INSERT INTO reviews (name, rating, comment, date, image) VALUES (?, ?, ?, ?, ?)")
@@ -287,6 +326,15 @@ async function startServer() {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
     db.prepare("DELETE FROM reviews WHERE id = ?").run(id);
+    res.json({ success: true });
+  });
+
+  app.put("/api/reviews/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
+    const { name, rating, comment, date, image } = req.body;
+    db.prepare("UPDATE reviews SET name = ?, rating = ?, comment = ?, date = ?, image = ? WHERE id = ?")
+      .run(name, rating, comment, date, image, id);
     res.json({ success: true });
   });
 
